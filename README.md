@@ -12,10 +12,9 @@ npm run dev
 npm run lint
 npm run typecheck
 npm run build
-npm run start
 ```
 
-El servidor abre en `http://localhost:3000`. En un servicio compatible con Next.js, usa `npm run build` para compilar y `npm run start` para servir la compilación. Conserva el archivo de bloqueo generado por la primera instalación reproducible.
+El servidor de desarrollo abre en `http://localhost:3000`. En Cloudflare Pages, usa `npm run build` como comando de compilación y `out` como directorio de publicación.
 
 ## Configuración antes de publicar
 

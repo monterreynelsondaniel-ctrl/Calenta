@@ -11,10 +11,9 @@ type Benefit = { label: string; confirmed: boolean };
 
 export const business = {
   name: 'Calenta',
-  // Completar con datos verificados antes de publicar.
-  siteUrl: '',
+  siteUrl: 'https://calentamedellin.lat',
   whatsapp: '573243557874',
-  phone: '',
+  phone: '+573243557874',
   hours: [] as string[],
   entity: null as { name: string; nit?: string } | null,
   privacyUrl: '',

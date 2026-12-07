@@ -1,0 +1,37 @@
+'use client';
+
+import { defaultMessage, phoneUrl, whatsappUrl } from '../lib/business';
+import { track } from '../lib/analytics';
+
+type Props = {
+  label: string;
+  section: string;
+  channel?: 'whatsapp' | 'phone' | 'selector';
+  message?: string;
+  className?: string;
+  selection?: { event: 'service_selected' | 'coverage_selected'; slug: string };
+  arrow?: boolean;
+};
+
+export function Contact({ label, section, channel = 'whatsapp', message = defaultMessage,
+  className = 'button primary', selection, arrow = false }: Props) {
+  const href = channel === 'selector' ? '#selector'
+    : channel === 'phone' ? phoneUrl : whatsappUrl(message);
+  const content = <>{label}{arrow && <span aria-hidden="true">↗</span>}</>;
+
+  if (!href) {
+    return <a className={className} href="#contacto-pendiente"
+      onClick={() => {
+        track('contact_cta_click', section, { channel });
+        if (selection) track(selection.event, section, { selection: selection.slug });
+      }}>{content}</a>;
+  }
+
+  return <a className={className} href={href}
+    onClick={() => {
+      track('contact_cta_click', section, { channel });
+      if (selection) track(selection.event, section, { selection: selection.slug });
+      if (channel === 'whatsapp') track('whatsapp_click', section);
+      if (channel === 'phone') track('phone_click', section);
+    }}>{content}</a>;
+}

@@ -28,4 +28,8 @@ Los servicios, marcas y municipios tienen identificadores aptos para rutas futur
 
 ## Analítica
 
-`lib/analytics.ts` prepara los eventos para `dataLayer`. Para integrarlos, configura el consentimiento y el contenedor GTM según la política publicada. El gestor de consentimiento debe establecer `calenta_analytics_consent` en `sessionStorage` con valor `granted` cuando se acepte analítica y retirar el permiso al revocarse. Configura los valores conocidos de UTM en `approvedCampaignValues` y valida su recepción con GTM Preview. El texto del mensaje, la marca ingresada y los datos de contacto quedan fuera de los eventos. Los clics en WhatsApp y llamadas miden intención de contacto. El servicio contratado se confirma en el proceso comercial.
+El contenedor `GTM-5P6JPT2M` se carga después de aceptar la analítica. Las preferencias al pie de página permiten aceptar, rechazar y revocar el permiso. La elección se guarda en `sessionStorage` con la clave `calenta_analytics_consent`. Solo se concede `analytics_storage`. Los tres permisos publicitarios permanecen denegados.
+
+En GTM, configura las etiquetas de analítica con el requisito adicional de consentimiento `analytics_storage` y activa los eventos de negocio mediante activadores de evento personalizado. Usa los eventos de `dataLayer` para medir los CTA y evita activadores automáticos de clic para esas mismas conversiones. Configura la redacción de URL y referente si las campañas incluyen parámetros arbitrarios. Configura los valores conocidos de UTM en `approvedCampaignValues` y valida el contenedor publicado con Tag Assistant. El sitio no instala GA4 directamente.
+
+El texto del mensaje, la marca ingresada y los datos de contacto quedan fuera de los eventos personalizados. Los clics en WhatsApp y llamadas miden intención de contacto. El servicio contratado se confirma en el proceso comercial.

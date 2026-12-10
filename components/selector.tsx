@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { track } from '../lib/analytics';
 import { business, diagnosisMessage, whatsappUrl } from '../lib/business';
 
@@ -14,12 +14,10 @@ export function Selector() {
   const [problem, setProblem] = useState('');
   const [danger, setDanger] = useState(false);
   const [notice, setNotice] = useState('');
-  const [started, setStarted] = useState(false);
+  const reportedStart = useRef(false);
 
   function start() {
-    if (started) return;
-    track('diagnosis_start', 'selector');
-    setStarted(true);
+    if (!reportedStart.current) reportedStart.current = track('diagnosis_start', 'selector');
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -27,6 +25,7 @@ export function Selector() {
     if (danger || !problem) return;
     const fields = new FormData(event.currentTarget);
     const message = diagnosisMessage(problem, String(fields.get('brand') ?? ''), fields.get('municipality'));
+    start();
     track('diagnosis_complete', 'selector');
     track('contact_cta_click', 'selector', { channel: 'whatsapp' });
     const url = whatsappUrl(message);

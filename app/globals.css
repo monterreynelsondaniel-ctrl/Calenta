@@ -164,3 +164,7 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+.analytics-consent { border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; }
+.analytics-consent p { font-size: .875rem; }
+.analytics-consent .actions { margin-top: .65rem; }

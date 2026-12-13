@@ -185,7 +185,7 @@ export default function Home() {
         {hasWhatsApp && <Contact label="WhatsApp" section="footer" className="footer-link" />}
         {(!phoneUrl && !hasWhatsApp) && <a href="#contacto">Canales de atención</a>}
         {business.hours.map(hour => <span key={hour}>{hour}</span>)}
-        {business.privacyUrl && <a href={business.privacyUrl}>Política de privacidad</a>}
+        <a href="/privacidad/">Privacidad y preferencias de analítica</a>
         {business.entity && <span>{business.entity.name}{business.entity.nit && ` · NIT ${business.entity.nit}`}</span>}
         {business.social.map(social => <a key={social.url} href={social.url}>{social.name}</a>)}
       </div>

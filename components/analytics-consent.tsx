@@ -1,38 +1,35 @@
 'use client';
 
 import Script from 'next/script';
-import { useState, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import { getConsent, setConsent, subscribeConsent } from '../lib/consent';
 
 const getServerConsent = () => null;
 
-export function AnalyticsConsent() {
+export function AnalyticsLoader() {
   const consent = useSyncExternalStore(subscribeConsent, getConsent, getServerConsent);
-  const [editing, setEditing] = useState(false);
-  if (consent === null) return null;
 
-  const showChoices = consent === 'unset' || editing;
+  return consent === 'granted' && <Script id="calenta-gtm"
+    src="https://www.googletagmanager.com/gtm.js?id=GTM-5P6JPT2M"
+    strategy="afterInteractive" />;
+}
 
-  return <>
-    {consent === 'granted' && <Script id="calenta-gtm"
-      src="https://www.googletagmanager.com/gtm.js?id=GTM-5P6JPT2M"
-      strategy="afterInteractive" />}
-    <section className="analytics-consent shell" aria-label="Preferencias de analítica">
-      {showChoices ? <>
-        <p>La analítica es opcional. Puedes cambiar tu elección durante esta sesión.</p>
-        <div className="actions">
-          <button type="button" className="button outline" onClick={() => {
-            setConsent('denied');
-            setEditing(false);
-          }}>{consent === 'granted' ? 'Revocar consentimiento' : 'Rechazar analítica'}</button>
-          {consent !== 'granted' && <button type="button" className="button primary" onClick={() => {
-            setConsent('granted');
-            setEditing(false);
-          }}>Aceptar analítica</button>}
-        </div>
-      </> : <button type="button" className="button outline" onClick={() => setEditing(true)}>
-        Preferencias de analítica
+export function AnalyticsPreferences() {
+  const consent = useSyncExternalStore(subscribeConsent, getConsent, getServerConsent);
+
+  const status = consent === 'granted' ? 'Analítica de Google permitida.'
+    : consent === 'denied' ? 'Analítica de Google rechazada.'
+    : 'Analítica de Google desactivada.';
+
+  return <section className="analytics-preferences" aria-label="Preferencias de Google Analytics">
+    <p aria-live="polite">{status}</p>
+    <div className="actions">
+      {consent !== 'granted' && <button type="button" className="button primary"
+        disabled={consent === null} onClick={() => setConsent('granted')}>Aceptar analítica de Google</button>}
+      {consent !== 'denied' && <button type="button" className="button outline"
+        disabled={consent === null} onClick={() => setConsent('denied')}>
+        {consent === 'granted' ? 'Revocar permiso' : 'Rechazar analítica de Google'}
       </button>}
-    </section>
-  </>;
+    </div>
+  </section>;
 }

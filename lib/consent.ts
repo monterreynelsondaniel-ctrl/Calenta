@@ -1,4 +1,4 @@
-const consentKey = 'calenta_analytics_consent';
+const consentKey = 'calenta_analytics_consent_v2';
 const changed = 'calenta:consent';
 type Decision = 'granted' | 'denied';
 type Preference = Decision | 'unset';
@@ -76,10 +76,12 @@ export function setConsent(decision: Decision) {
       }
     }
   }
-  if (decision === 'granted') enableAnalytics();
-  else consentCommand('update', 'denied');
-
-  window.dispatchEvent(new Event(changed));
-  // Quitar la etiqueta script no detiene un contenedor que ya se ejecutó.
-  if (reload) window.location.reload();
+  try {
+    if (decision === 'granted') enableAnalytics();
+    else consentCommand('update', 'denied');
+  } finally {
+    window.dispatchEvent(new Event(changed));
+    // Quitar la etiqueta script no detiene un contenedor que ya se ejecutó.
+    if (reload) window.location.reload();
+  }
 }

@@ -165,6 +165,7 @@ summary::-webkit-details-marker { display: none; }
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
 
-.analytics-consent { border-top: 1px solid var(--line); padding-block: 1rem 1.5rem; }
-.analytics-consent p { font-size: .875rem; }
-.analytics-consent .actions { margin-top: .65rem; }
+.privacy { max-width: 44rem; }
+.privacy h1 { max-width: none; margin-block: 1.35rem; font-size: clamp(2rem, 7vw, 3.75rem); }
+.privacy p + p, .privacy .analytics-preferences { margin-top: 1rem; }
+.privacy a { text-decoration: underline; text-underline-offset: .25em; }

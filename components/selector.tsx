@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { track } from '../lib/analytics';
+import { countContactClick } from '../lib/contact-stats';
 import { business, diagnosisMessage, whatsappUrl } from '../lib/business';
 
 const problems = [
@@ -30,6 +31,7 @@ export function Selector() {
     track('contact_cta_click', 'selector', { channel: 'whatsapp' });
     const url = whatsappUrl(message);
     if (url) {
+      countContactClick('whatsapp');
       track('whatsapp_click', 'selector');
       window.location.assign(url);
     } else {

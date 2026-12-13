@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/inter';
 import './globals.css';
-import { AnalyticsConsent } from '../components/analytics-consent';
+import { AnalyticsLoader } from '../components/analytics-consent';
 import { business } from '../lib/business';
 
 const title = 'Reparación de calentadores en Medellín | Calenta';
@@ -20,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="es-CO"><body>{children}<AnalyticsConsent /></body></html>;
+  return <html lang="es-CO"><body>{children}<AnalyticsLoader /></body></html>;
 }

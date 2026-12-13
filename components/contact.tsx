@@ -2,6 +2,7 @@
 
 import { defaultMessage, phoneUrl, whatsappUrl } from '../lib/business';
 import { track } from '../lib/analytics';
+import { countContactClick } from '../lib/contact-stats';
 
 type Props = {
   label: string;
@@ -29,6 +30,7 @@ export function Contact({ label, section, channel = 'whatsapp', message = defaul
 
   return <a className={className} href={href}
     onClick={() => {
+      if (channel !== 'selector') countContactClick(channel);
       track('contact_cta_click', section, { channel });
       if (selection) track(selection.event, section, { selection: selection.slug });
       if (channel === 'whatsapp') track('whatsapp_click', section);

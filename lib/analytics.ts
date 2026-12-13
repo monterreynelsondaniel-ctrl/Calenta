@@ -25,6 +25,11 @@ export function track(event: EventName, section: string, fields: Record<string, 
   } catch {
     // La navegación sigue disponible cuando el navegador restringe el almacenamiento.
   }
-  window.dataLayer.push({ ...campaign, ...fields, event, section });
-  return true;
+  try {
+    window.dataLayer.push({ ...campaign, ...fields, event, section });
+    return true;
+  } catch {
+    // Una etiqueta de terceros no debe interrumpir el contacto.
+    return false;
+  }
 }

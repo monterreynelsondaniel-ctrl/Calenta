@@ -19,20 +19,21 @@ export const business = {
   privacyUrl: '',
   social: [] as { name: string; url: string }[],
   warranty: '',
+  technicalVisitPrice: null as string | null,
   prices: [] as { label: string; amount: string }[],
   heroPhoto: {
-    src: '/images/calentador_oka.jpg',
-    alt: 'Calentador de paso OKA instalado en la pared, con ducto superior y conexiones inferiores.',
-    width: 3456,
-    height: 4608,
-    position: 'center 40%',
+    src: '/images/Técnico con calentador Haceb.png',
+    alt: 'Técnico manipulando una pieza de un calentador en su mesa de trabajo.',
+    width: 1024,
+    height: 1536,
+    position: 'center 36%',
   } as Photo | null,
   jobs: [] as Job[],
   reviews: [] as Review[],
   benefits: [
-    { label: 'Especialistas en calentadores', confirmed: true },
+    { label: 'Servicio técnico a domicilio', confirmed: true },
     { label: 'Presupuesto antes de reparar', confirmed: false },
-    { label: 'Atención a domicilio', confirmed: false },
+    { label: 'Atención especializada en calentadores', confirmed: true },
     { label: 'Garantía según el servicio realizado', confirmed: false },
   ] as Benefit[],
   municipalities: [
@@ -43,11 +44,11 @@ export const business = {
     { slug: 'la-estrella', name: 'La Estrella' },
   ] as Place[],
   brands: [
-    { slug: 'bosch', name: 'Bosch', attended: false },
-    { slug: 'haceb', name: 'Haceb', attended: false },
-    { slug: 'challenger', name: 'Challenger', attended: false },
-    { slug: 'rheem', name: 'Rheem', attended: false },
-    { slug: 'rinnai', name: 'Rinnai', attended: false },
+    { slug: 'haceb', name: 'Haceb', attended: true },
+    { slug: 'bosch', name: 'Bosch', attended: true },
+    { slug: 'challenger', name: 'Challenger', attended: true },
+    { slug: 'clasic', name: 'Clasic', attended: true },
+    { slug: 'excel', name: 'Excel', attended: true },
   ] as Brand[],
   services: [
     {
@@ -90,7 +91,7 @@ export const business = {
 
 export const attendedBrands = business.brands.filter(({ attended }) => attended);
 export const availability = '¿Podrían indicarme disponibilidad para una revisión?';
-export const defaultMessage = `Hola, Calenta. Necesito ayuda con mi calentador. ${availability}`;
+export const defaultMessage = 'Hola, necesito servicio técnico para mi calentador.';
 
 export function diagnosisMessage(problem: string, brand: string, municipalitySlug: FormDataEntryValue | null) {
   const modelBrand = brand.trim().slice(0, 45);

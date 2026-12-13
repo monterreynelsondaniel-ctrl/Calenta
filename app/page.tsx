@@ -20,7 +20,7 @@ const faqs = [
   ['¿Es mejor reparar o cambiar mi calentador?', 'Depende del estado del equipo, el costo de la reparación y la disponibilidad de repuestos. La revisión ayuda a evaluar las opciones antes de decidir.'],
   ['¿Qué incluye el mantenimiento?', 'La revisión y limpieza de los componentes que correspondan al modelo y al estado del equipo. El alcance se aclara antes de autorizar el servicio.'],
   ['¿Ofrecen garantía?', business.warranty || 'Las condiciones de garantía dependen del trabajo realizado. Consulta cuáles aplican antes de autorizar el servicio.'],
-  ['¿Cómo puedo solicitar una visita?', 'Usa el selector para contarnos qué sucede. Puedes agregar la marca y el municipio para consultar disponibilidad por WhatsApp cuando el canal esté habilitado.'],
+  ['¿Cómo puedo solicitar una visita?', 'Escríbenos por WhatsApp para coordinar tu visita. Si quieres, usa el diagnóstico opcional para compartir lo que le pasa a tu calentador.'],
 ];
 
 const navigation = [
@@ -59,22 +59,21 @@ export default function Home() {
       <div className="shell header-inner">
         <Logo />
         <nav className="desktop-nav" aria-label="Navegación principal"><NavLinks /></nav>
-        <Contact className="button header-contact" label="Contacto" section="header" channel="selector" arrow />
+        <Contact className="button header-contact" label="Contacto" section="header" arrow />
         <MobileMenu><NavLinks /><Contact label="Contacto" section="header_movil"
-          channel="selector" className="mobile-contact" /></MobileMenu>
+          className="mobile-contact" /></MobileMenu>
       </div>
     </header>
     <main id="contenido" tabIndex={-1}>
       <section className="shell hero">
         <div>
-          <p className="kicker">Servicio técnico especializado · Medellín</p>
-          <h1>¿Tu calentador dejó de funcionar?</h1>
-          <p className="hero-copy">Reparamos, instalamos y realizamos mantenimiento de calentadores de agua. Te ayudamos a encontrar la solución adecuada para tu equipo.</p>
+          <h1>Reparación de calentadores en Medellín</h1>
+          <p className="hero-copy">Servicio técnico a domicilio. Reparamos calentadores que no encienden, no calientan, se apagan o presentan fugas de agua.</p>
           <div className="actions">
-            <Contact label="Solicitar servicio" section="hero" channel="selector" arrow />
+            <Contact label="Solicitar técnico por WhatsApp" section="hero" arrow />
             <Contact label="Llamar a un técnico" section="hero" channel="phone" className="button outline" />
           </div>
-          <a className="availability" href="#cobertura">Consulta disponibilidad en tu zona.</a>
+          <Contact label="Usar el diagnóstico opcional" section="hero" channel="selector" className="availability" />
         </div>
         <PhotoPanel photo={business.heroPhoto} subject="Técnico revisando un calentador de paso" hero />
       </section>
@@ -82,17 +81,6 @@ export default function Home() {
       {benefits.length > 0 && <div className="trust"><ul className="shell">
         {benefits.map(benefit => <li key={benefit.label}><span aria-hidden="true">✓</span>{benefit.label}</li>)}
       </ul></div>}
-
-      <section className="selector-section" id="selector">
-        <div className="section shell split">
-          <div>
-            <p className="kicker">Solicitud de servicio</p>
-            <h2>¿Qué le pasa a tu calentador?</h2>
-            <p>Cuéntanos qué está sucediendo con tu equipo.</p>
-          </div>
-          <Selector />
-        </div>
-      </section>
 
       <section id="servicios" className="section shell">
         <p className="kicker">Servicios</p>
@@ -103,6 +91,22 @@ export default function Home() {
           <Contact label={service.action} section="servicios" message={`Hola, Calenta. ${service.request}`}
             selection={{ event: 'service_selected', slug: service.slug }} className="text-link" arrow />
         </article>)}</div>
+      </section>
+
+      {attendedBrands.length > 0 && <section className="section shell brands">
+        <h2>Trabajamos con diferentes marcas de calentadores</h2>
+        <ul>{attendedBrands.map(brand => <li key={brand.slug}>{brand.name}</li>)}</ul>
+      </section>}
+
+      <section className="selector-section" id="selector">
+        <div className="section shell split">
+          <div>
+            <p className="kicker">Diagnóstico opcional</p>
+            <h2>¿Qué le pasa a tu calentador?</h2>
+            <p>Cuéntanos qué está sucediendo con tu equipo.</p>
+          </div>
+          <Selector />
+        </div>
       </section>
 
       <section id="proceso" className="process">
@@ -116,11 +120,6 @@ export default function Home() {
       </section>
 
       <RealWork />
-      {attendedBrands.length > 0 && <section className="section shell brands">
-        <p className="kicker">Marcas atendidas</p>
-        <h2>Conocemos diferentes marcas y tecnologías.</h2>
-        <ul>{attendedBrands.map(brand => <li key={brand.slug}>{brand.name}</li>)}</ul>
-      </section>}
       <Reviews />
 
       <section className="section shell split transparency">
@@ -132,9 +131,12 @@ export default function Home() {
             <li>Conoces el presupuesto antes de autorizar la reparación.</li>
             <li>{business.warranty || 'Las condiciones de garantía dependen del trabajo realizado.'}</li>
           </ul>
-          {business.prices.length > 0 && <dl>{business.prices.map(price =>
-            <div key={price.label}><dt>{price.label}</dt><dd>{price.amount}</dd></div>
-          )}</dl>}
+          {(business.technicalVisitPrice || business.prices.length > 0) && <dl>
+            {business.technicalVisitPrice && <div><dt>Visita técnica</dt><dd>{business.technicalVisitPrice}</dd></div>}
+            {business.prices.map(price =>
+              <div key={price.label}><dt>{price.label}</dt><dd>{price.amount}</dd></div>
+            )}
+          </dl>}
         </div>
       </section>
 
@@ -172,7 +174,7 @@ export default function Home() {
         </div>
       </section>
     </main>
-    <footer className="shell footer">
+    <footer className={`shell footer${hasWhatsApp ? ' footer-with-floating-contact' : ''}`}>
       <div><Logo /><p>Servicio técnico de calentadores de agua.<br /> Medellín y Valle de Aburrá.</p></div>
       <nav aria-label="Servicios en el pie de página"><h2>Servicios</h2>
         {business.services.map(service => <a key={service.slug} href={`#${service.slug}`}>{service.name}</a>)}
@@ -190,6 +192,11 @@ export default function Home() {
         {business.social.map(social => <a key={social.url} href={social.url}>{social.name}</a>)}
       </div>
     </footer>
+    {hasWhatsApp && <Contact label="Abrir WhatsApp de Calenta" section="floating_button" className="floating-whatsapp"
+      icon={<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.4-.2-3 .8.8-2.9-.2-.4a8.2 8.2 0 1 1 7 3.8Z" />
+        <path d="M9.1 7.3c-.2-.5-.4-.5-.7-.5h-.5c-.3 0-.5.1-.7.3-.3.3-.8.9-.8 1.8 0 1 .7 2 1 2.4.2.3 1.6 2.6 4.1 3.8 2 1 2.6.8 3.2.7.6-.1 1.5-.7 1.7-1.3.2-.5.2-.9.1-1l-.5-.3-1.6-.8c-.4-.2-.6-.2-.8.1l-.8 1c-.2.2-.4.2-.7.1a6.9 6.9 0 0 1-3.3-2.9c-.2-.3 0-.5.2-.7l.5-.6c.2-.2.1-.4 0-.6l-.4-1.5Z" />
+      </svg>} />}
     <StructuredData />
   </>;
 }

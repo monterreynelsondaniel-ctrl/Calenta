@@ -20,7 +20,7 @@ El servidor de desarrollo abre en `http://localhost:3000`. En Cloudflare Pages, 
 
 Edita `lib/business.ts`. Define el dominio HTTPS en `siteUrl`, un número de WhatsApp internacional sin el signo `+` y un teléfono internacional con ese signo. Sin números, los CTA explican la disponibilidad del canal y el selector muestra el mensaje preparado. Sin dominio, robots y metadatos limitan la indexación de la vista previa.
 
-Completa el nombre legal, el NIT si corresponde, los horarios, el enlace a la política de privacidad si existe y las redes verificadas. Confirma los municipios activos y los compromisos comerciales. Activa únicamente las marcas que Calenta atiende y agrega las condiciones de garantía y tarifas verificadas cuando estén definidas.
+Completa el nombre legal, el NIT si corresponde, los horarios, el enlace a la política de privacidad si existe y las redes verificadas. Confirma los municipios activos y los compromisos comerciales. Activa únicamente las marcas y los beneficios que Calenta pueda confirmar. Configura `technicalVisitPrice` con la tarifa de visita aprobada cuando esté definida. Usa `warranty` y `prices` para las condiciones de garantía y otras tarifas verificadas.
 
 Sube las fotos originales a `public/images` y configura su ruta, dimensiones y texto alternativo en `heroPhoto` y `services[].photo`. El hero da prioridad de carga a su imagen y el resto usa carga diferida. Agrega casos con fotos de antes y después, y reseñas con su fuente pública de Google. Las secciones correspondientes aparecen cuando existen entradas.
 
@@ -30,7 +30,7 @@ Los servicios, marcas y municipios tienen identificadores aptos para rutas futur
 
 El footer enlaza a `/privacidad/`. Desde esa página se puede aceptar, rechazar o revocar la analítica de Google. La elección dura la sesión de la pestaña y se guarda en `sessionStorage` con la clave `calenta_analytics_consent_v2`. Las decisiones de la implementación anterior no se reutilizan. El sitio carga `GTM-5P6JPT2M` solo después de una aceptación explícita. GA4 se configura dentro de GTM y los permisos publicitarios permanecen denegados.
 
-En GTM, exige el consentimiento adicional `analytics_storage` para las etiquetas de GA4 y desactiva la publicidad y la recopilación de datos proporcionados por usuarios. Usa los eventos personalizados de `dataLayer` para los CTA y evita contar los mismos clics con la medición mejorada o con activadores automáticos. Configura la redacción de URL y referente si las campañas incluyen parámetros arbitrarios, y revisa el contenedor publicado con Tag Assistant.
+En GTM, exige el consentimiento adicional `analytics_storage` para las etiquetas de GA4 y desactiva la publicidad y la recopilación de datos proporcionados por usuarios. Usa los eventos personalizados de `dataLayer` para los CTA y evita contar los mismos clics con la medición mejorada o con activadores automáticos. El botón flotante se identifica en `whatsapp_click` mediante `section: floating_button`. Configura la redacción de URL y referente si las campañas incluyen parámetros arbitrarios, y revisa el contenedor publicado con Tag Assistant.
 
 ### Visitas en Cloudflare Web Analytics
 

@@ -13,7 +13,7 @@ const problems = [
 ];
 
 export default function RepairPage() {
-  return <ServicePage slug="reparacion" introduction="Revisamos tu calentador a domicilio para identificar la falla y explicarte qué opciones de reparación tiene el equipo.">
+  return <ServicePage slug="reparacion" introduction="Reparamos calentadores que no encienden, no calientan, se apagan o presentan fugas de agua. Servicio técnico a domicilio en Medellín y nuestras zonas de cobertura del Valle de Aburrá">
     <section className="section shell split transparency">
       <h2>¿Qué fallas atendemos?</h2>
       <ul>{problems.map(problem => <li key={problem}>{problem}</li>)}</ul>

@@ -32,7 +32,7 @@ export const business = {
   technicalVisitPrice: null as string | null,
   prices: [] as { label: string; amount: string }[],
   heroPhoto: {
-    src: '/images/Técnico con calentador Haceb.png',
+    src: '/images/tecnico-haceb.webp',
     alt: 'Técnico manipulando una pieza de un calentador en su mesa de trabajo.',
     width: 1024,
     height: 1536,
@@ -42,8 +42,9 @@ export const business = {
   reviews: [] as Review[],
   benefits: [
     { label: 'Servicio técnico a domicilio', confirmed: true },
-    { label: 'Presupuesto antes de reparar', confirmed: false },
-    { label: 'Atención especializada en calentadores', confirmed: true },
+    { label: 'Presupuesto antes de reparar', confirmed: true },
+    { label: 'Especialistas en calentadores', confirmed: true },
+    { label: 'Atención multimarca', confirmed: true },
     { label: 'Garantía según el servicio realizado', confirmed: false },
   ] as Benefit[],
   municipalities: [
@@ -66,7 +67,7 @@ export const business = {
       description: 'Identificamos la falla y evaluamos las posibilidades de recuperar el funcionamiento de tu calentador.',
       request: 'Necesito ayuda con la reparación de mi calentador.',
       photo: {
-        src: '/images/Reparación mecánica en el suelo.png',
+        src: '/images/reparacion.webp',
         alt: 'Técnico arrodillado usando una herramienta sobre un equipo abierto.',
         width: 840,
         height: 1873,
@@ -78,7 +79,7 @@ export const business = {
       description: 'Revisamos y limpiamos los componentes correspondientes para contribuir al funcionamiento adecuado del equipo.',
       request: 'Quisiera programar el mantenimiento de mi calentador.',
       photo: {
-        src: '/images/Calentador a gas abierto en detalle.png',
+        src: '/images/mantenimiento.webp',
         alt: 'Detalle del interior de un calentador a gas con la cubierta retirada.',
         width: 1086,
         height: 1448,
@@ -89,7 +90,7 @@ export const business = {
       description: 'Instalamos tu calentador teniendo en cuenta las características del equipo y las condiciones de la vivienda.',
       request: 'Necesito instalar un calentador y quisiera conocer la disponibilidad.',
       photo: {
-        src: '/images/instalacion.png',
+        src: '/images/instalacion.webp',
         alt: 'Técnico trabajando en un calentador instalado en la pared.',
         width: 841,
         height: 1870,

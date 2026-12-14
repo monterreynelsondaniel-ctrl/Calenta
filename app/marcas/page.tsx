@@ -1,6 +1,6 @@
 import { CommercialPage, commercialMetadata } from '../../components/commercial-page';
 import { TrustBar } from '../../components/commercial-sections';
-import { Contact } from '../../components/contact';
+import { PrimaryWhatsApp } from '../../components/primary-whatsapp';
 import { PhotoPanel } from '../../components/editorial';
 import { attendedBrands, business } from '../../lib/business';
 
@@ -16,8 +16,8 @@ export default function BrandsPage() {
         <h1>{heading}</h1>
         <p className="hero-copy">Diagnosticamos, mantenemos y reparamos calentadores de diferentes fabricantes. Revisamos la marca, el modelo y las características del equipo para definir qué servicio corresponde.</p>
         <div className="actions">
-          <Contact label="Solicitar servicio técnico por WhatsApp" section="marcas"
-            message="Hola, Calenta. Necesito servicio técnico para mi calentador. La marca es: " arrow />
+          <PrimaryWhatsApp label="Solicitar servicio técnico por WhatsApp" section="marcas"
+            message="Hola, Calenta. Necesito servicio técnico para mi calentador. La marca es: " />
         </div>
       </div>
       <PhotoPanel photo={business.heroPhoto} subject="Técnico trabajando en un calentador" hero />

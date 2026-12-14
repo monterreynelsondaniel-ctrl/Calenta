@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { business, plannedPages } from '../lib/business';
 import { CoverageSection, TrustBar } from './commercial-sections';
-import { Contact } from './contact';
+import { PrimaryWhatsApp } from './primary-whatsapp';
 import { JsonLd, PageNavigation } from './page-navigation';
 import { PhotoPanel } from './editorial';
 import { FloatingWhatsApp, SiteFooter, SiteHeader } from './site-chrome';
@@ -49,10 +49,9 @@ export function ServicePage({ slug, introduction, children }: {
           <h1>{service.name} de calentadores en Medellín</h1>
           <p className="hero-copy">{introduction}</p>
           <div className="actions">
-            <Contact label={action} section={slug}
+            <PrimaryWhatsApp label={action} section={slug}
               selection={{ event: 'service_selected', slug }}
-              message={`Hola, Calenta. ${service.request} Mi municipio es: `}
-              arrow />
+              message={`Hola, Calenta. ${service.request}`} />
           </div>
         </div>
         <PhotoPanel photo={service.photo} subject={`${service.name} de calentadores`} hero />

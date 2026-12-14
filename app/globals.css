@@ -242,3 +242,10 @@ html:has(.floating-whatsapp) { scroll-padding-block-end: 5.75rem; }
 .page-navigation a { display: inline-flex; align-items: center; min-height: 24px; text-decoration: underline; }
 .breadcrumbs { margin-top: .6rem; align-items: center; color: var(--muted); font-size: .875rem; }
 .breadcrumbs li + li::before { content: '/'; margin-right: .6rem; }
+
+.primary-whatsapp svg { flex-shrink: 0; }
+
+@media (width < 48rem) {
+  .primary-whatsapp { width: 100%; justify-content: space-between; text-align: left; }
+  .trust ul { column-gap: 1rem; }
+}

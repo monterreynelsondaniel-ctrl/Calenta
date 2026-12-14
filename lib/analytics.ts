@@ -1,7 +1,10 @@
+import { plannedPages } from './business';
 import { getConsent } from './consent';
 
 type EventName = 'whatsapp_click' | 'phone_click' | 'diagnosis_start' | 'diagnosis_complete'
   | 'service_selected' | 'coverage_selected' | 'contact_cta_click';
+
+const commercialPaths = new Set<string>(['/', ...Object.values(plannedPages).map(page => page.path)]);
 
 const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term'];
 
@@ -26,7 +29,11 @@ export function track(event: EventName, section: string, fields: Record<string, 
     // La navegación sigue disponible cuando el navegador restringe el almacenamiento.
   }
   try {
-    window.dataLayer.push({ ...campaign, ...fields, event, section });
+    const pagePath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
+    window.dataLayer.push({
+      ...campaign, ...fields, event, section,
+      ...(commercialPaths.has(pagePath) && { page_path: pagePath }),
+    });
     return true;
   } catch {
     // Una etiqueta de terceros no debe interrumpir el contacto.

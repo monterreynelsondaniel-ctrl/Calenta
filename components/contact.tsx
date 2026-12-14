@@ -14,13 +14,14 @@ type Props = {
   selection?: { event: 'service_selected' | 'coverage_selected'; slug: string };
   arrow?: boolean;
   icon?: ReactNode;
+  trailingIcon?: ReactNode;
 };
 
 export function Contact({ label, section, channel = 'whatsapp', message = defaultMessage,
-  className = 'button primary', selection, arrow = false, icon }: Props) {
+  className = 'button primary', selection, arrow = false, icon, trailingIcon }: Props) {
   const href = channel === 'selector' ? '#selector'
     : channel === 'phone' ? phoneUrl : whatsappUrl(message);
-  const content = <>{icon ?? label}{arrow && <span aria-hidden="true">↗</span>}</>;
+  const content = <>{icon ?? label}{trailingIcon}{arrow && <span aria-hidden="true">↗</span>}</>;
 
   if (!href) {
     return <a className={className} aria-label={icon ? label : undefined} href="#contacto-pendiente"

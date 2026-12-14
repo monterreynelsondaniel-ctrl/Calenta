@@ -2,8 +2,13 @@ import type { Metadata } from 'next';
 import { AnalyticsPreferences } from '../../components/analytics-consent';
 import { business } from '../../lib/business';
 
+const title = 'Privacidad y preferencias de analítica | Calenta';
+const description = 'Conoce cómo Calenta mide las interacciones y controla tus preferencias de analítica.';
+
 export const metadata: Metadata = {
-  title: 'Privacidad y preferencias de analítica | Calenta',
+  title,
+  description,
+  openGraph: { title, description, url: '/privacidad/', locale: 'es_CO', type: 'website', siteName: business.name },
   alternates: { canonical: '/privacidad/' },
 };
 

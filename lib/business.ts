@@ -9,6 +9,16 @@ type Job = {
 type Review = { id: string; name: string; rating: number; date: string; comment: string; source: string };
 type Benefit = { label: string; confirmed: boolean };
 
+// Estas rutas se publican cuando sus páginas tengan contenido.
+export const plannedPages = {
+  reparacion: { path: '/reparacion/', name: 'Reparación' },
+  mantenimiento: { path: '/mantenimiento/', name: 'Mantenimiento' },
+  instalacion: { path: '/instalacion/', name: 'Instalación' },
+  marcas: { path: '/marcas/', name: 'Marcas' },
+  cobertura: { path: '/cobertura/', name: 'Cobertura' },
+  presupuesto: { path: '/presupuesto/', name: 'Presupuesto' },
+} as const;
+
 export const business = {
   name: 'Calenta',
   siteUrl: 'https://calentamedellin.lat',
@@ -52,7 +62,7 @@ export const business = {
   ] as Brand[],
   services: [
     {
-      slug: 'reparacion', name: 'Reparación', action: 'Consultar reparación',
+      slug: 'reparacion', name: plannedPages.reparacion.name, action: 'Consultar reparación',
       description: 'Identificamos la falla y evaluamos las posibilidades de recuperar el funcionamiento de tu calentador.',
       request: 'Necesito ayuda con la reparación de mi calentador.',
       photo: {
@@ -64,7 +74,7 @@ export const business = {
       },
     },
     {
-      slug: 'mantenimiento', name: 'Mantenimiento', action: 'Consultar mantenimiento',
+      slug: 'mantenimiento', name: plannedPages.mantenimiento.name, action: 'Consultar mantenimiento',
       description: 'Revisamos y limpiamos los componentes correspondientes para contribuir al funcionamiento adecuado del equipo.',
       request: 'Quisiera programar el mantenimiento de mi calentador.',
       photo: {
@@ -75,7 +85,7 @@ export const business = {
       },
     },
     {
-      slug: 'instalacion', name: 'Instalación', action: 'Consultar instalación',
+      slug: 'instalacion', name: plannedPages.instalacion.name, action: 'Consultar instalación',
       description: 'Instalamos tu calentador teniendo en cuenta las características del equipo y las condiciones de la vivienda.',
       request: 'Necesito instalar un calentador y quisiera conocer la disponibilidad.',
       photo: {

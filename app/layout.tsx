@@ -11,7 +11,7 @@ const description = 'Servicio técnico especializado en reparación, mantenimien
 
 export const metadata: Metadata = {
   title, description,
-  ...(business.siteUrl && { metadataBase: new URL(business.siteUrl), alternates: { canonical: '/' } }),
+  ...(business.siteUrl && { metadataBase: new URL(business.siteUrl) }),
   openGraph: {
     title, description, type: 'website', locale: 'es_CO', siteName: business.name,
     ...(business.siteUrl && { url: '/', images: [{ url: '/images/calenta.webp', width: 720, height: 240, alt: 'Calenta' }] }),

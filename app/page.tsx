@@ -1,4 +1,5 @@
 import { Contact } from '../components/contact';
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CoverageSection, TrustBar } from '../components/commercial-sections';
 import { PhotoPanel, RealWork, Reviews } from '../components/editorial';
@@ -46,7 +47,7 @@ export default function Home() {
   const hasWhatsApp = Boolean(whatsappUrl(defaultMessage));
 
   return <>
-    <SiteHeader home />
+    <SiteHeader />
     <main id="contenido" tabIndex={-1}>
       <section className="shell hero">
         <div>
@@ -71,6 +72,8 @@ export default function Home() {
           <h3>{service.name}</h3><p>{service.description}</p>
           <Contact label={service.action} section="servicios" message={`Hola, Calenta. ${service.request}`}
             selection={{ event: 'service_selected', slug: service.slug }} className="text-link" arrow />
+          <Link className="service-detail-link" href={`/${service.slug}/`}
+            aria-label={`Conocer el servicio de ${service.name.toLowerCase()}`}>Conocer el servicio</Link>
         </article>)}</div>
       </section>
 
@@ -145,7 +148,7 @@ export default function Home() {
         </div>
       </section>
     </main>
-    <SiteFooter home />
+    <SiteFooter />
     <FloatingWhatsApp />
     <StructuredData />
   </>;

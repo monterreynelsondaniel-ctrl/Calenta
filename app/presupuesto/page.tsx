@@ -18,7 +18,7 @@ const steps = [
 ];
 
 export default function QuotePage() {
-  return <CommercialPage>
+  return <CommercialPage page="presupuesto">
     <section className="hero shell">
       <div>
         <h1>{heading}</h1>

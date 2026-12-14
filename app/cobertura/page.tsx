@@ -8,7 +8,7 @@ export const metadata = commercialMetadata('cobertura', heading,
   'Consulta disponibilidad de servicio técnico a domicilio para calentadores en Medellín, Envigado, Itagüí, Sabaneta y La Estrella.');
 
 export default function CoveragePage() {
-  return <CommercialPage>
+  return <CommercialPage page="cobertura">
     <div className="hero shell">
       <div>
         <h1>{heading}</h1>

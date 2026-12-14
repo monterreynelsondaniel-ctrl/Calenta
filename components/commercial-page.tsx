@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { business, plannedPages } from '../lib/business';
+import { PageNavigation } from './page-navigation';
 import { FloatingWhatsApp, SiteFooter, SiteHeader } from './site-chrome';
 
+type ComplementaryPage = 'marcas' | 'cobertura' | 'presupuesto';
+
 export function commercialMetadata(
-  page: 'marcas' | 'cobertura' | 'presupuesto', title: string, description: string,
+  page: ComplementaryPage, title: string, description: string,
 ): Metadata {
   const url = plannedPages[page].path;
   const siteTitle = `${title} | ${business.name}`;
@@ -20,10 +23,10 @@ export function commercialMetadata(
   };
 }
 
-export function CommercialPage({ children }: { children: ReactNode }) {
+export function CommercialPage({ page, children }: { page: ComplementaryPage; children: ReactNode }) {
   return <>
     <SiteHeader />
-    <main id="contenido" tabIndex={-1}>{children}</main>
+    <main id="contenido" tabIndex={-1}>{children}<PageNavigation page={page} /></main>
     <SiteFooter />
     <FloatingWhatsApp />
   </>;

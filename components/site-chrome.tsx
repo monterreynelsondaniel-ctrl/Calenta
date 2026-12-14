@@ -1,55 +1,69 @@
-import { business, defaultMessage, phoneUrl, whatsappUrl } from '../lib/business';
+import { business, defaultMessage, plannedPages, phoneUrl, whatsappUrl } from '../lib/business';
+import Link from 'next/link';
 import { Contact } from './contact';
 import { Logo } from './editorial';
-import { MobileMenu } from './mobile-menu';
+import { MenuDisclosure } from './mobile-menu';
 
 const hasWhatsApp = Boolean(whatsappUrl(defaultMessage));
 
-const navigation = [
-  { label: 'Servicios', href: '#servicios' },
-  { label: 'Cómo trabajamos', href: '#proceso' },
-  ...(business.jobs.length ? [{ label: 'Nuestros trabajos', href: '#trabajos' }] : []),
-  { label: 'Cobertura', href: '#cobertura' },
-];
+const services = [plannedPages.reparacion, plannedPages.mantenimiento, plannedPages.instalacion];
+const quote = plannedPages.presupuesto.path;
 
-function NavLinks({ home }: { home: boolean }) {
-  return <>{navigation.map(link => <a key={link.href} href={home ? link.href : `/${link.href}`}>{link.label}</a>)}</>;
+function ServiceLinks() {
+  return <>{services.map(service => <Link key={service.path} href={service.path}>{service.name}</Link>)}</>;
 }
 
-export function SiteHeader({ home = false }: { home?: boolean }) {
+export function SiteHeader() {
   return <>
     <a className="skip" href="#contenido">Ir al contenido</a>
     <header className="header">
       <div className="shell header-inner">
         <Logo />
-        <nav className="desktop-nav" aria-label="Navegación principal"><NavLinks home={home} /></nav>
+        <nav className="desktop-nav" aria-label="Navegación principal">
+          <MenuDisclosure label="Servicios" className="desktop-services">
+            <div className="navigation-panel">
+              <ServiceLinks />
+              <Link href={quote}>Solicitar presupuesto</Link>
+            </div>
+          </MenuDisclosure>
+          <Link href={plannedPages.marcas.path}>Marcas</Link>
+          <Link href={plannedPages.cobertura.path}>Cobertura</Link>
+        </nav>
         <Contact className="button header-contact" label="Contacto" section="header" arrow />
-        <MobileMenu><NavLinks home={home} /><Contact label="Contacto" section="header_movil"
-          className="mobile-contact" /></MobileMenu>
+        <MenuDisclosure label="Menú" className="mobile-menu">
+          <nav className="navigation-panel" aria-label="Navegación móvil">
+            <Link href="/">Inicio</Link>
+            <ServiceLinks />
+            <Link href={plannedPages.marcas.path}>Marcas</Link>
+            <Link href={plannedPages.cobertura.path}>Cobertura</Link>
+            <Link href={quote}>Solicitar presupuesto</Link>
+            <Contact label="Contacto" section="header_movil" className="mobile-contact" />
+          </nav>
+        </MenuDisclosure>
       </div>
     </header>
   </>;
 }
 
-export function SiteFooter({ home = false }: { home?: boolean }) {
+export function SiteFooter() {
   return <footer className={`shell footer${hasWhatsApp ? ' footer-with-floating-contact' : ''}`}>
-      <div><Logo /><p>Servicio técnico de calentadores de agua.<br /> Medellín y Valle de Aburrá.</p></div>
-      <nav aria-label="Servicios en el pie de página"><h2>Servicios</h2>
-        {business.services.map(service => <a key={service.slug} href={`${home ? '' : '/'}#${service.slug}`}>{service.name}</a>)}
-      </nav>
-      <nav aria-label="Cobertura en el pie de página"><h2>Cobertura</h2>
-        <a href={home ? '#cobertura' : '/#cobertura'}>{business.municipalities.map(place => place.name).join(' · ')}</a>
-      </nav>
-      <div className="footer-contact"><h2>Contacto</h2>
-        {phoneUrl && <Contact label={business.phone} section="footer" channel="phone" className="footer-link" />}
-        {hasWhatsApp && <Contact label="WhatsApp" section="footer" className="footer-link" />}
-        {(!phoneUrl && !hasWhatsApp) && <a href={home ? '#contacto' : '/#contacto'}>Canales de atención</a>}
-        {business.hours.map(hour => <span key={hour}>{hour}</span>)}
-        <a href="/privacidad/">Privacidad y preferencias de analítica</a>
-        {business.entity && <span>{business.entity.name}{business.entity.nit && ` · NIT ${business.entity.nit}`}</span>}
-        {business.social.map(social => <a key={social.url} href={social.url}>{social.name}</a>)}
-      </div>
-    </footer>;
+    <div><Logo /><p>Servicio técnico de calentadores de agua.<br /> Medellín y Valle de Aburrá.</p></div>
+    <nav aria-label="Servicios en el pie de página"><h2>Servicios</h2><ServiceLinks /></nav>
+    <nav aria-label="Información en el pie de página"><h2>Información</h2>
+      <Link href={plannedPages.marcas.path}>Marcas atendidas</Link>
+      <Link href={plannedPages.cobertura.path}>Cobertura</Link>
+      <Link href={quote}>Solicitar presupuesto</Link>
+    </nav>
+    <div className="footer-contact"><h2>Contacto</h2>
+      {hasWhatsApp && <Contact label="WhatsApp" section="footer" className="footer-link" />}
+      {phoneUrl && <Contact label={business.phone} section="footer" channel="phone" className="footer-link" />}
+      {business.hours.map(hour => <span key={hour}>{hour}</span>)}
+      <Link href="/privacidad/">Privacidad y preferencias de analítica</Link>
+      <span>{business.municipalities.map(place => place.name).join(' · ')}</span>
+      {business.entity && <span>{business.entity.name}{business.entity.nit && ` · NIT ${business.entity.nit}`}</span>}
+      {business.social.map(social => <a key={social.url} href={social.url}>{social.name}</a>)}
+    </div>
+  </footer>;
 }
 
 export function FloatingWhatsApp() {

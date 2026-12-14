@@ -209,3 +209,36 @@ html:has(.floating-whatsapp) { scroll-padding-block-end: 5.75rem; }
   .hero .actions { margin-top: .9rem; }
   .hero .hero-panel:has(img) { aspect-ratio: 4 / 3; }
 }
+
+.desktop-services { position: relative; }
+.desktop-services summary {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+.desktop-services summary::after { content: '⌄'; }
+.desktop-services .navigation-panel {
+  position: absolute;
+  top: 100%;
+  left: -.75rem;
+  z-index: 2;
+  min-width: 13rem;
+  padding: .35rem .75rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.desktop-services .navigation-panel a { display: flex; align-items: center; min-height: 44px; }
+.mobile-menu .navigation-panel {
+  max-width: calc(100vw - 2.5rem);
+  max-height: calc(100dvh - 10rem);
+  overflow-y: auto;
+}
+.service-detail-link { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; text-decoration: underline; }
+.page-navigation { padding-block: 1.2rem; }
+.page-navigation ul, .breadcrumbs { display: flex; flex-wrap: wrap; gap: .35rem 1rem; padding: 0; list-style: none; }
+.page-navigation a { display: inline-flex; align-items: center; min-height: 24px; text-decoration: underline; }
+.breadcrumbs { margin-top: .6rem; align-items: center; color: var(--muted); font-size: .875rem; }
+.breadcrumbs li + li::before { content: '/'; margin-right: .6rem; }

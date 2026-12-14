@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { business, plannedPages } from '../lib/business';
 import { CoverageSection, TrustBar } from './commercial-sections';
 import { Contact } from './contact';
+import { JsonLd, PageNavigation } from './page-navigation';
 import { PhotoPanel } from './editorial';
 import { FloatingWhatsApp, SiteFooter, SiteHeader } from './site-chrome';
 
@@ -17,7 +18,9 @@ function getService(slug: ServiceSlug) {
 export function serviceMetadata(slug: ServiceSlug, description: string): Metadata {
   const { name, path } = plannedPages[slug];
   const { photo } = getService(slug);
-  const title = `${name} de calentadores en Medellín | Calenta`;
+  const title = slug === 'reparacion'
+    ? 'Diagnóstico y reparación de calentadores en Medellín | Calenta'
+    : `${name} de calentadores en Medellín | Calenta`;
 
   return {
     title,
@@ -57,6 +60,17 @@ export function ServicePage({ slug, introduction, children }: {
       <TrustBar />
       {children}
       <CoverageSection />
+      <PageNavigation page={slug} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: `${service.name} de calentadores en Medellín`,
+        serviceType: `${service.name} de calentadores`,
+        description: service.description,
+        url: new URL(plannedPages[slug].path, business.siteUrl).href,
+        provider: { '@type': 'Organization', '@id': `${business.siteUrl}#calenta`, name: business.name },
+        areaServed: business.municipalities.map(place => place.name),
+      }} />
     </main>
     <SiteFooter />
     <FloatingWhatsApp />

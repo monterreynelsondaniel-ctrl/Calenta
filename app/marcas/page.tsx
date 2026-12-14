@@ -10,7 +10,7 @@ export const metadata = commercialMetadata('marcas', heading,
   'Diagnóstico, mantenimiento y reparación de calentadores Haceb, Bosch, Challenger, Clasic y Excel en Medellín y el Valle de Aburrá.');
 
 export default function BrandsPage() {
-  return <CommercialPage>
+  return <CommercialPage page="marcas">
     <section className="hero shell">
       <div>
         <h1>{heading}</h1>

@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/', plannedPages.reparacion.path, plannedPages.mantenimiento.path, plannedPages.instalacion.path,
     plannedPages.marcas.path, plannedPages.cobertura.path, plannedPages.presupuesto.path,
+    '/privacidad/',
   ];
   return paths.map(path => ({ url: new URL(path, business.siteUrl).href }));
 }

@@ -1,8 +1,13 @@
 import type { MetadataRoute } from 'next';
-import { business } from '../lib/business';
+import { business, plannedPages } from '../lib/business';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return business.siteUrl ? [{ url: new URL('/', business.siteUrl).href }] : [];
+  if (!business.siteUrl) return [];
+  const paths = [
+    '/', plannedPages.reparacion.path, plannedPages.mantenimiento.path, plannedPages.instalacion.path,
+    plannedPages.marcas.path, plannedPages.cobertura.path, plannedPages.presupuesto.path,
+  ];
+  return paths.map(path => ({ url: new URL(path, business.siteUrl).href }));
 }

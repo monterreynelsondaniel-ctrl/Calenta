@@ -24,10 +24,8 @@ export default function QuotePage() {
         <h1>{heading}</h1>
         <p className="hero-copy">El costo de una reparación depende de la falla, el modelo y el estado del equipo. Por eso revisamos tu calentador antes de darte un presupuesto. Tú decides si autorizas el trabajo.</p>
         {business.technicalVisitPrice && <p>Visita técnica: {business.technicalVisitPrice}.</p>}
-        <div className="actions">
-          <PrimaryWhatsApp label="Solicitar presupuesto por WhatsApp" section="presupuesto"
-            message="Hola, Calenta. Quisiera solicitar un presupuesto para mi calentador. El problema que presenta es: " />
-        </div>
+        <PrimaryWhatsApp label="Solicitar presupuesto por WhatsApp" section="presupuesto"
+          message="Hola, Calenta. Quisiera solicitar un presupuesto para mi calentador." />
       </div>
       <section aria-labelledby="pasos">
         <h2 id="pasos">Así coordinamos el servicio</h2>

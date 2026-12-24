@@ -14,16 +14,14 @@ export default function CoveragePage() {
       <div>
         <h1>{heading}</h1>
         <p className="hero-copy">Atendemos calentadores a domicilio exclusivamente en los municipios de nuestra cobertura local. Comparte tu municipio y barrio para consultar disponibilidad.</p>
-        <div className="actions">
-          <PrimaryWhatsApp label="Consultar disponibilidad en mi zona" section="cobertura"
-            message={'Hola, Calenta. Quisiera consultar disponibilidad para un servicio a domicilio.'} />
-        </div>
+        <PrimaryWhatsApp label="Consultar disponibilidad en mi zona" section="cobertura"
+          message="Hola, Calenta. Quisiera consultar disponibilidad para un servicio a domicilio." />
       </div>
       <section className="coverage transparency" aria-labelledby="zonas">
         <h2 id="zonas">Municipios que atendemos</h2>
         <ul>{business.municipalities.map(place => <li key={place.slug}>
           <Contact label={place.name} section="cobertura" className="coverage-link"
-            message={`Hola, Calenta. Quisiera consultar disponibilidad para un servicio a domicilio.\nMunicipio: ${place.name}\nBarrio: `}
+            message={`Hola, Calenta. Quisiera consultar disponibilidad para un servicio a domicilio. Estoy en ${place.name}.`}
             selection={{ event: 'coverage_selected', slug: place.slug }} arrow />
         </li>)}</ul>
       </section>

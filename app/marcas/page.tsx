@@ -15,10 +15,8 @@ export default function BrandsPage() {
       <div>
         <h1>{heading}</h1>
         <p className="hero-copy">Diagnosticamos, mantenemos y reparamos calentadores de diferentes fabricantes. Revisamos la marca, el modelo y las características del equipo para definir qué servicio corresponde.</p>
-        <div className="actions">
-          <PrimaryWhatsApp label="Solicitar servicio técnico por WhatsApp" section="marcas"
-            message="Hola, Calenta. Necesito servicio técnico para mi calentador. La marca es: " />
-        </div>
+        <PrimaryWhatsApp label="Solicitar servicio técnico por WhatsApp" section="marcas"
+          message="Hola, Calenta. Necesito servicio técnico para mi calentador." />
       </div>
       <PhotoPanel photo={business.heroPhoto} subject="Técnico trabajando en un calentador" hero />
     </section>

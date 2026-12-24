@@ -48,11 +48,9 @@ export function ServicePage({ slug, introduction, children }: {
         <div>
           <h1>{service.name} de calentadores en Medellín</h1>
           <p className="hero-copy">{introduction}</p>
-          <div className="actions">
-            <PrimaryWhatsApp label={action} section={slug}
-              selection={{ event: 'service_selected', slug }}
-              message={`Hola, Calenta. ${service.request}`} />
-          </div>
+          <PrimaryWhatsApp label={action} section={slug}
+            selection={{ event: 'service_selected', slug }}
+            message={`Hola, Calenta. ${service.request}`} />
         </div>
         <PhotoPanel photo={service.photo} subject={`${service.name} de calentadores`} hero />
       </section>

@@ -1,3 +1,4 @@
+import { PrimaryWhatsApp } from '../components/primary-whatsapp';
 import { Contact } from '../components/contact';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -53,10 +54,7 @@ export default function Home() {
         <div>
           <h1>Reparación de calentadores en Medellín</h1>
           <p className="hero-copy">Servicio técnico a domicilio. Reparamos calentadores que no encienden, no calientan, se apagan o presentan fugas de agua.</p>
-          <div className="actions">
-            <Contact label="Solicitar técnico por WhatsApp" section="hero" arrow />
-            <Contact label="Llamar a un técnico" section="hero" channel="phone" className="button outline" />
-          </div>
+          <PrimaryWhatsApp label="Consultar por WhatsApp" section="hero" />
           <Contact label="Usar el diagnóstico opcional" section="hero" channel="selector" className="availability" />
         </div>
         <HeroCatalog />

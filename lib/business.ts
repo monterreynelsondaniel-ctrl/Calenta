@@ -91,7 +91,7 @@ export const business = {
     {
       slug: 'reparacion', name: plannedPages.reparacion.name, action: 'Consultar reparación',
       description: 'Identificamos la falla y evaluamos las posibilidades de recuperar el funcionamiento de tu calentador.',
-      request: 'Necesito ayuda con la reparación de mi calentador.',
+      request: 'Quisiera reparar mi calentador.',
       photo: {
         src: '/images/reparacion.webp',
         alt: 'Técnico arrodillado usando una herramienta sobre un equipo abierto.',
@@ -103,7 +103,7 @@ export const business = {
     {
       slug: 'mantenimiento', name: plannedPages.mantenimiento.name, action: 'Consultar mantenimiento',
       description: 'Revisamos y limpiamos los componentes correspondientes para contribuir al funcionamiento adecuado del equipo.',
-      request: 'Quisiera programar el mantenimiento de mi calentador.',
+      request: 'Quisiera solicitar mantenimiento para mi calentador.',
       photo: {
         src: '/images/mantenimiento.webp',
         alt: 'Detalle del interior de un calentador a gas con la cubierta retirada.',
@@ -114,7 +114,7 @@ export const business = {
     {
       slug: 'instalacion', name: plannedPages.instalacion.name, action: 'Consultar instalación',
       description: 'Instalamos tu calentador teniendo en cuenta las características del equipo y las condiciones de la vivienda.',
-      request: 'Necesito instalar un calentador y quisiera conocer la disponibilidad.',
+      request: 'Quisiera instalar un calentador.',
       photo: {
         src: '/images/instalacion.webp',
         alt: 'Técnico trabajando en un calentador instalado en la pared.',
@@ -128,7 +128,7 @@ export const business = {
 
 export const attendedBrands = business.brands.filter(({ attended }) => attended);
 export const availability = '¿Podrían indicarme disponibilidad para una revisión?';
-export const defaultMessage = 'Hola, necesito servicio técnico para mi calentador.';
+export const defaultMessage = 'Hola, tengo un problema con mi calentador.\n¿Podrían ayudarme?';
 
 export function diagnosisMessage(problem: string, brand: string, municipalitySlug: FormDataEntryValue | null) {
   const modelBrand = brand.trim().slice(0, 45);

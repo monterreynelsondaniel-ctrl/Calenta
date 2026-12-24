@@ -69,6 +69,6 @@ export function SiteFooter() {
 
 export function FloatingWhatsApp() {
   if (!hasWhatsApp) return null;
-  return <Contact label="Abrir WhatsApp de Calenta" section="floating_button" className="floating-whatsapp"
-      icon={<WhatsAppIcon size={28} />} />;
+  return <Contact label="Consultar servicio por WhatsApp" section="floating_button" className="floating-whatsapp"
+      icon={<><WhatsAppIcon size={28} /><span className="floating-whatsapp-text">Consultar servicio</span></>} />;
 }

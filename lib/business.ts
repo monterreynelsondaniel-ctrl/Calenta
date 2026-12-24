@@ -31,6 +31,32 @@ export const business = {
   warranty: '',
   technicalVisitPrice: null as string | null,
   prices: [] as { label: string; amount: string }[],
+  catalogPhoto: {
+    src: '/images/calenta-tecnico.webp',
+    alt: 'Técnico revisando las conexiones de un calentador de paso instalado en la pared.',
+    width: 720,
+    height: 1280,
+  } satisfies Photo,
+  catalogCompanions: [
+    {
+      src: '/images/29074.webp',
+      alt: 'Calentador de paso instalado en una pared de azulejos.',
+      width: 3072,
+      height: 4080,
+    },
+    {
+      src: '/images/12345.webp',
+      alt: 'Calentador de paso Bosch instalado en la pared.',
+      width: 3072,
+      height: 4080,
+    },
+    {
+      src: '/images/24355.webp',
+      alt: 'Interior de un calentador con la cubierta retirada.',
+      width: 3456,
+      height: 4608,
+    },
+  ] satisfies Photo[],
   heroPhoto: {
     src: '/images/tecnico-haceb.webp',
     alt: 'Técnico manipulando una pieza de un calentador en su mesa de trabajo.',

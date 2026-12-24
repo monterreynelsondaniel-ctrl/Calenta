@@ -9,6 +9,16 @@ export function Logo() {
   </Link>;
 }
 
+export function HeroCatalog() {
+  const main = business.catalogPhoto;
+
+  return <figure className="hero-catalog" aria-label="Fotos del servicio técnico de calentadores">
+    <Image className="hero-catalog-main" src={main.src} alt={main.alt} width={main.width} height={main.height} preload />
+    {business.catalogCompanions.map(photo => <Image key={photo.src}
+      src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} />)}
+  </figure>;
+}
+
 export function PhotoPanel({ photo, hero = false, subject }: { photo?: Photo | null; hero?: boolean; subject: string }) {
   return <figure className={`photo-panel ${hero ? 'hero-panel' : ''}`}>
     {photo ? <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}

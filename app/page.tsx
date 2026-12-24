@@ -2,7 +2,7 @@ import { Contact } from '../components/contact';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CoverageSection, TrustBar } from '../components/commercial-sections';
-import { PhotoPanel, RealWork, Reviews } from '../components/editorial';
+import { HeroCatalog, PhotoPanel, RealWork, Reviews } from '../components/editorial';
 import { FloatingWhatsApp, SiteFooter, SiteHeader } from '../components/site-chrome';
 import { Selector } from '../components/selector';
 import { attendedBrands, business, phoneUrl, whatsappUrl, defaultMessage } from '../lib/business';
@@ -59,7 +59,7 @@ export default function Home() {
           </div>
           <Contact label="Usar el diagnóstico opcional" section="hero" channel="selector" className="availability" />
         </div>
-        <PhotoPanel photo={business.heroPhoto} subject="Técnico revisando un calentador de paso" hero />
+        <HeroCatalog />
       </section>
 
       <TrustBar />
